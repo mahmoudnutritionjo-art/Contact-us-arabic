@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اتصل بنا | First Nutrition</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --red: #f43131;
+      --red-dark: #d82222;
+      --gold: #f5b94d;
+      --dark: #0a0b0f;
+      --card-bg: #ffffff;
+      --text: #252933;
+      --muted: #505866;
+      --light-muted: #9aa1ac;
+      --line: #ececef;
+      --shadow: 0 18px 45px rgba(10, 11, 15, 0.05);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Readex Pro', system-ui, sans-serif;
+      color: var(--text);
+      background: #f7f8fa;
+      background-image:
+        linear-gradient(rgba(0,0,0,0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,0,0.015) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      font-family: 'Readex Pro', sans-serif;
+    }
+
+    .container {
+      width: min(1380px, 92%);
+      margin: 0 auto;
+    }
+
+    /* =========================
+        HEADER
+    ========================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid #ededee;
+    }
+
+    .header-inner {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .logo img {
+      display: block;
+      height: 56px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .nav a {
+      position: relative;
+      color: #505866;
+      font-size: 13px;
+      font-weight: 600;
+      transition: 0.25s ease;
+      padding-bottom: 4px;
+    }
+
+    .nav a:hover, .nav a.active {
+      color: var(--red);
+    }
+
+    .nav a.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -8px;
+      height: 3px;
+      border-radius: 99px;
+      background: var(--red);
+    }
+
+    /* =========================
+        HERO SECTION
+    ========================= */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      background: #0a0b0f;
+      border-bottom: 4px solid;
+      border-image: linear-gradient(90deg, #f43131 0%, #f5b94d 50%, transparent 100%) 1;
+    }
+
+    /* إبراز الصورة الفخمة بالخلفية وتعديل التباين */
+    .hero-bg-overlay {
+      position: absolute;
+      inset: 0;
+      background-image: 
+        linear-gradient(180deg, rgba(10, 11, 15, 0.7) 0%, rgba(10, 11, 15, 0.95) 100%),
+        url("https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=2000&q=85");
+      background-size: cover;
+      background-position: center;
+      opacity: 0.15; /* الشفافية المثالية للظهور بدون تشتيت */
+      z-index: 1;
+    }
+
+    .hero-grid-pattern {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 50px 50px;
+      opacity: 0.5;
+      z-index: 2;
+    }
+
+    .hero-glow-red {
+      position: absolute;
+      top: -100px;
+      right: 15%;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(244, 49, 49, 0.18), transparent 70%);
+      filter: blur(60px);
+      z-index: 2;
+    }
+
+    .hero-glow-gold {
+      position: absolute;
+      bottom: -100px;
+      left: 10%;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 185, 77, 0.10), transparent 70%);
+      filter: blur(50px);
+      z-index: 2;
+    }
+
+    .hero-content-wrapper {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 60px;
+      padding: 75px 0;
+    }
+
+    .hero-copy {
+      text-align: right;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+      padding: 8px 20px;
+      border-radius: 100px;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .eyebrow-dot {
+      position: relative;
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f43131;
+    }
+
+    .eyebrow-dot::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: #f43131;
+      animation: badge-pulse 2s infinite ease-in-out;
+    }
+
+    @keyframes badge-pulse {
+      0% { transform: scale(1); opacity: 0.8; }
+      100% { transform: scale(2.5); opacity: 0; }
+    }
+
+    .hero h1 {
+      margin: 0 0 20px;
+      color: #ffffff;
+      font-size: clamp(30px, 4vw, 44px);
+      line-height: 1.3;
+      font-weight: 700;
+      min-height: 115px;
+    }
+
+    .typewriter-text {
+      background: linear-gradient(135deg, #f43131 0%, #ff6b6b 50%, #f43131 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      border-left: 2px solid var(--red);
+      padding-left: 5px;
+      animation: blink 0.7s infinite alternate;
+    }
+
+    @keyframes blink {
+      0% { border-color: transparent; }
+      100% { border-color: var(--red); }
+    }
+
+    .hero p {
+      width: 100%;
+      margin: 0 0 40px 0;
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 15px;
+      line-height: 1.8;
+      font-weight: 300;
+    }
+
+    /* =========================
+        تصميم عداد الأرقام الحية القوية
+    ========================= */
+    .hero-stats-container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 30px;
+    }
+
+    .stat-box {
+      position: relative;
+      background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .stat-box:hover {
+      border-color: rgba(244, 49, 49, 0.3);
+      background: rgba(255, 255, 255, 0.04);
+      transform: translateY(-3px);
+    }
+
+    .stat-number-wrapper {
+      font-size: clamp(28px, 3.5vw, 36px);
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 6px;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      direction: ltr;
+    }
+
+    .stat-number {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-box:nth-child(1) .stat-number-wrapper {
+      background: linear-gradient(135deg, #ffffff 0%, #dcdcdc 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .stat-box:nth-child(2) .stat-number-wrapper {
+      background: linear-gradient(135deg, var(--red) 0%, #ff6b6b 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 20px rgba(244, 49, 49, 0.2);
+    }
+    .stat-box:nth-child(3) .stat-number-wrapper {
+      background: linear-gradient(135deg, var(--gold) 0%, #ffdf9e 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    .stat-label {
+      color: var(--light-muted);
+      font-size: 12px;
+      font-weight: 400;
+      white-space: nowrap;
+    }
+
+    /* صندوق الصورة الثابت المحمي تماماً */
+    .hero-image-box {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 1.5rem;
+      background: #15171c;
+      box-shadow: 0 25px 55px rgba(0,0,0,0.5);
+      width: 100%;
+    }
+
+    .hero-image-box img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    /* =========================
+        CONTACT LAYOUT
+    ========================= */
+    .contact-container-wrap {
+      margin-top: 50px;
+      padding-bottom: 80px;
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: minmax(330px, 0.78fr) minmax(620px, 1.72fr);
+      gap: 26px;
+      align-items: stretch;
+    }
+
+    .support-card, .form-card {
+      border: 1px solid var(--line);
+      border-radius: 2rem;
+      background: var(--card-bg);
+      box-shadow: var(--shadow);
+    }
+
+    /* =========================
+        SUPPORT CARD
+    ========================= */
+    .support-card {
+      position: relative;
+      overflow: hidden;
+      padding: 38px;
+    }
+
+    .support-card::after {
+      content: "";
+      position: absolute;
+      right: -90px;
+      bottom: -110px;
+      width: 230px;
+      height: 230px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(244, 49, 49, 0.05), transparent 68%);
+    }
+
+    .card-header {
+      position: relative;
+      z-index: 2;
+      margin-bottom: 26px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.3;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .title-line {
+      width: 42px;
+      height: 3px;
+      margin-top: 14px;
+      border-radius: 99px;
+      background: var(--red);
+    }
+
+    .support-intro {
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .contact-list {
+      position: relative;
+      z-index: 2;
+      display: grid;
+    }
+
+    .contact-item {
+      display: grid;
+      grid-template-columns: 58px 1fr;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 0;
+      border-bottom: 1px solid #efefef;
+    }
+
+    .contact-item:first-child { padding-top: 0; }
+    .contact-item:last-child { border-bottom: none; }
+
+    .contact-icon {
+      width: 56px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #ffd6d6;
+      border-radius: 1rem;
+      background: #fff4f4;
+      color: var(--red);
+    }
+
+    .contact-icon svg {
+      width: 24px;
+      height: 24px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .item-label {
+      margin-bottom: 4px;
+      color: var(--light-muted);
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .item-value {
+      color: var(--dark);
+      font-size: 14px;
+      line-height: 1.5;
+      font-weight: 600;
+    }
+
+    .item-value a {
+      transition: color 0.2s ease;
+    }
+
+    .item-value a:hover { color: var(--red); }
+
+    .branch-action {
+      position: relative;
+      z-index: 2;
+      margin-top: 24px;
+    }
+
+    .branch-btn {
+      width: 100%;
+      min-height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 0 20px;
+      border: 1.5px solid var(--red);
+      border-radius: 14px;
+      background: #ffffff;
+      color: var(--red);
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.25s ease;
+    }
+
+    .branch-btn:hover {
+      background: var(--red);
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(244, 49, 49, 0.15);
+    }
+
+    .branch-arrow { font-size: 16px; }
+
+    /* =========================
+        FORM CARD
+    ========================= */
+    .form-card {
+      padding: 38px;
+    }
+
+    .form-head {
+      margin-bottom: 30px;
+    }
+
+    .form-title {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.3;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .form-subtitle {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      display: block;
+      margin: 0 6px 8px 0;
+      color: #7b8493;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1.5px solid #e2e8f0;
+      outline: none;
+      background: #ffffff;
+      color: var(--dark);
+      font-size: 13px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input, select {
+      height: 58px;
+      padding: 0 18px;
+      border-radius: 12px;
+    }
+
+    select {
+      appearance: none;
+      cursor: pointer;
+      background-image:
+        linear-gradient(45deg, transparent 50%, #8b95a5 50%),
+        linear-gradient(135deg, #8b95a5 50%, transparent 50%);
+      background-position: 22px 25px, 17px 25px;
+      background-size: 5px 5px, 5px 5px;
+      background-repeat: no-repeat;
+      padding-left: 45px;
+    }
+
+    textarea {
+      min-height: 160px;
+      padding: 18px;
+      resize: vertical;
+      border-radius: 14px;
+      line-height: 1.7;
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: #b8c0cc;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--red);
+      box-shadow: 0 0 0 4px rgba(244, 49, 49, 0.05);
+    }
+
+    .submit-row {
+      margin-top: 24px;
+    }
+
+    .send-btn {
+      width: 100%;
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(94deg, var(--red-dark), var(--red));
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 14px 30px rgba(244, 49, 49, 0.2);
+      transition: all 0.22s ease;
+    }
+
+    .send-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 36px rgba(244, 49, 49, 0.26);
+    }
+
+    .send-btn span { font-size: 16px; }
+
+    .form-success {
+      display: none;
+      margin-top: 18px;
+      padding: 16px;
+      border: 1px solid rgba(34, 197, 94, 0.2);
+      border-radius: 12px;
+      background: rgba(34, 197, 94, 0.06);
+      color: #15803d;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .form-success.show { display: block; }
+
+    /* =========================
+        RESPONSIVE MEDIA QUERIES
+    ========================= */
+    @media (max-width: 1100px) {
+      .contact-layout { grid-template-columns: 1fr; }
+      .support-card { order: 2; }
+      .form-card { order: 1; }
+    }
+
+    @media (max-width: 950px) {
+      .hero-content-wrapper {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 50px 0;
+      }
+      .hero-copy {
+        text-align: center;
+      }
+      .hero h1 {
+        min-height: auto;
+      }
+      .hero-stats-container {
+        max-width: 550px;
+        margin: 0 auto;
+      }
+      .hero-image-box {
+        max-width: 520px;
+        margin: 0 auto;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .header-inner { min-height: 68px; }
+      .logo img { height: 46px; }
+      .nav { display: none; }
+      .hero h1 { font-size: 28px; }
+      .hero p { font-size: 14px; line-height: 1.7; }
+      .contact-layout { gap: 16px; }
+      .support-card, .form-card { border-radius: 1.75rem; padding: 24px; }
+      .card-title, .form-title { font-size: 20px; }
+      .form-grid { grid-template-columns: 1fr; gap: 16px; }
+      .field.full { grid-column: auto; }
+      .contact-item { grid-template-columns: 52px 1fr; gap: 12px; }
+      .contact-icon { width: 50px; height: 50px; }
+      input, select { height: 54px; }
+      textarea { min-height: 140px; }
+      .send-btn { min-height: 54px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="logo">
+        <img src="https://www.firstnutrition.com/wp-content/uploads/2026/05/firstnutritionjo-logo.webp" alt="First Nutrition">
+      </a>
+      <nav class="nav">
+        <a href="#">المتجر</a>
+        <a href="#">الأقسام</a>
+        <a href="#">العلامات التجارية</a>
+        <a href="#">من نحن</a>
+        <a href="/our-branches">فروعنا</a>
+        <a href="#" class="active">اتصل بنا</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+
+    <section class="hero">
+      <div class="hero-bg-overlay"></div>
+      <div class="hero-grid-pattern"></div>
+      <div class="hero-glow-red"></div>
+      <div class="hero-glow-gold"></div>
+
+      <div class="container">
+        <div class="hero-content-wrapper">
+          
+          <div class="hero-copy">
+            <div class="eyebrow">
+              <span class="eyebrow-dot"></span>
+              تواصل مع First Nutrition
+            </div>
+            
+            <h1 id="dynamicHeroTitle">كيف يمكننا أن <br><span class="typewriter-text" id="typewriterTarget">نساعدك؟</span></h1>
+            
+            <p>لديك سؤال أو تحتاج إلى مساعدة؟ تواصل معنا مباشرة، أرسل لنا رسالة، أو ابحث عن أقرب فرع <br>لـ First Nutrition.</p>
+            
+            <div class="hero-stats-container">
+              
+              <div class="stat-box">
+                <div class="stat-number-wrapper">+<span class="stat-number" data-target="30">0</span></div>
+                <div class="stat-label">عاماً من التميز</div>
+              </div>
+
+              <div class="stat-box">
+                <div class="stat-number-wrapper">+<span class="stat-number" data-target="15">0</span></div>
+                <div class="stat-label">فرعاً في الأردن</div>
+              </div>
+
+              <div class="stat-box">
+                <div class="stat-number-wrapper"><span class="stat-number" data-target="100">0</span>%</div>
+                <div class="stat-label">منتجات أصلية</div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="hero-image-box">
+            <img src="https://github.com/mahmoudnutritionjo-art/Contact-Us00/blob/main/Customer%20Service%20Employee.png?raw=true" alt="الدعم الفني لـ First Nutrition">
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <div class="container contact-container-wrap">
+      <section class="contact-layout">
+
+        <aside class="support-card">
+          <div class="card-header">
+            <h2 class="card-title">الدعم المباشر</h2>
+            <div class="title-line"></div>
+            <p class="support-intro">استخدم تفاصيل الاتصال الرسمية الخاصة بنا أو ابحث عن أقرب فرع إليك.</p>
+          </div>
+
+          <div class="contact-list">
+            <div class="contact-item">
+              <div class="contact-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67 A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72" />
+                </svg>
+              </div>
+              <div>
+                <div class="item-label">اتصل بنا</div>
+                <div class="item-value" dir="ltr">
+                  <a href="tel:+96265678232">+962 6 5678232</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" />
+                  <polyline points="22,6 12,13 2,6" />
+                </svg>
+              </div>
+              <div>
+                <div class="item-label">بريدنا الإلكتروني</div>
+                <div class="item-value">
+                  <a href="mailto:info@firstnutrition.com">info@firstnutrition.com</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 1 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </div>
+              <div>
+                <div class="item-label">المكتب الرئيسي</div>
+                <div class="item-value">العبدلي، مجمع الفريد،<br>عمان، الأردن</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="branch-action">
+            <a href="/our-branches" class="branch-btn">
+              <span>تصفح فروعنا</span>
+              <span class="branch-arrow">←</span>
+            </a>
+          </div>
+        </aside>
+
+        <section class="form-card">
+          <div class="form-head">
+            <h2 class="form-title">أرسل رسالة</h2>
+            <div class="title-line"></div>
+            <p class="form-subtitle">يرجى ملء النموذج أدناه لإرسال استفسارك.</p>
+          </div>
+
+          <form id="contactForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="fullName">الاسم الكامل</label>
+                <input id="fullName" name="fullName" type="text" placeholder="أدخل اسمك الكامل" required>
+              </div>
+
+              <div class="field">
+                <label for="email">البريد الإلكتروني</label>
+                <input id="email" name="email" type="email" placeholder="example@email.com" required>
+              </div>
+
+              <div class="field">
+                <label for="phone">رقم الهاتف</label>
+                <input id="phone" name="phone" type="tel" placeholder="+962...">
+              </div>
+
+              <div class="field">
+                <label for="inquiryType">نوع الاستفسار</label>
+                <select id="inquiryType" name="inquiryType" required>
+                  <option value="" disabled selected>اختر نوع الاستفسار</option>
+                  <option value="product">استفسار عن المنتجات</option>
+                  <option value="order">دعم الطلبات</option>
+                  <option value="delivery">استفسار عن التوصيل</option>
+                  <option value="complaint">الشكاوى والملاحظات</option>
+                  <option value="general">استفسار عام</option>
+                </select>
+              </div>
+
+              <div class="field full">
+                <label for="message">كيف يمكننا مساعدتك؟</label>
+                <textarea id="message" name="message" placeholder="اكتب رسالتك هنا..." required></textarea>
+              </div>
+            </div>
+
+            <div class="submit-row">
+              <button type="submit" class="send-btn">
+                إرسال الرسالة <span>←</span>
+              </button>
+            </div>
+
+            <div id="formSuccess" class="form-success">
+              تم إرسال رسالتك بنجاح. سنقوم بالرد عليك في أقرب وقت.
+            </div>
+          </form>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // كود الأرقام المتحركة (Counter Animation)
+    document.addEventListener("DOMContentLoaded", () => {
+      const counters = document.querySelectorAll('.stat-number');
+      const speed = 60;
+
+      counters.forEach(counter => {
+        const updateCount = () => {
+          const target = +counter.getAttribute('data-target');
+          const count = +counter.innerText;
+          const inc = Math.ceil(target / speed);
+
+          if (count < target) {
+            counter.innerText = count + inc > target ? target : count + inc;
+            setTimeout(updateCount, 25);
+          } else {
+            counter.innerText = target;
+          }
+        };
+        updateCount();
+      });
+    });
+
+    // كود تأثير الكتابة وتبديل الكلمات الفخم للعناوين (Typewriter Effect)
+    document.addEventListener("DOMContentLoaded", () => {
+      const words = ["نساعدك؟", "نطور مستواك؟", "نختار مكملاتك؟"];
+      let wordIndex = 0;
+      let charIndex = 0;
+      let isDeleting = false;
+      const targetElement = document.getElementById("typewriterTarget");
+      const typingSpeed = 120;
+      const erasingSpeed = 60;
+      const delayBetweenWords = 2000;
+
+      const type = () => {
+        const currentWord = words[wordIndex];
+        
+        if (isDeleting) {
+          targetElement.innerText = currentWord.substring(0, charIndex - 1);
+          charIndex--;
+        } else {
+          targetElement.innerText = currentWord.substring(0, charIndex + 1);
+          charIndex++;
+        }
+
+        let currentSpeed = isDeleting ? erasingSpeed : typingSpeed;
+
+        if (!isDeleting && charIndex === currentWord.length) {
+          currentSpeed = delayBetweenWords;
+          isDeleting = true;
+        } else if (isDeleting && charIndex === 0) {
+          isDeleting = false;
+          wordIndex = (wordIndex + 1) % words.length;
+          currentSpeed = 300;
+        }
+
+        setTimeout(type, currentSpeed);
+      };
+
+      setTimeout(type, 1000);
+    });
+
+    // كود نجاح الفورم
+    const contactForm = document.getElementById("contactForm");
+    const formSuccess = document.getElementById("formSuccess");
+
+    contactForm.addEventListener("submit", function(event) {
+      event.preventDefault();
+      formSuccess.classList.add("show");
+      contactForm.reset();
+
+      setTimeout(() => {
+        formSuccess.classList.remove("show");
+      }, 5000);
+    });
+  </script>
+</body>
+</html>
